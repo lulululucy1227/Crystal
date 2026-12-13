@@ -30,6 +30,9 @@ jobs:
       - run: npm run build:shared-workbench
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: crystal-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: .static-workbench
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: crystal-pages-${{ github.run_id }}-${{ github.run_attempt }}

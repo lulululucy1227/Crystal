@@ -25,7 +25,7 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:960},acceptDownloads:true});
  page.on('pageerror',e=>evidence.errors.push(e.message));page.on('response',r=>{if(r.status()>=400)evidence.failed_requests.push({url:r.url(),status:r.status()});});
  await page.goto(url);await page.locator('.material-card').first().waitFor({timeout:30000});
- const assets=await page.evaluate(async()=>{const r=await fetch('./data/static-data.json');const s=await r.json();let failures=[];for(const a of s.assets||[]){const r=await fetch('./assets/shared/'+a.file);if(!r.ok)failures.push(a.file);}return {release:s.release_version,count:s.assets?.length,designs:s.launch?.validation?.designs?.length,failures};});
+ const assets=await page.evaluate(async()=>{const r=await fetch('./data/static-data.json');const s=await r.json();const results=await Promise.all((s.assets||[]).map(async a=>{const r=await fetch('./assets/shared/'+a.file);await r.arrayBuffer();return r.ok?null:a.file;}));return {release:s.release_version,count:s.assets?.length,designs:s.launch?.validation?.designs?.length,failures:results.filter(Boolean)};});
  assert.equal(assets.count,253);assert.equal(assets.designs,18);assert.deepEqual(assets.failures,[]);Object.assign(evidence,assets);
  await page.screenshot({path:path.join(out,remote?'online-catalog.png':'local-catalog.png')});
  await page.locator('[data-view="desk"]').first().click();await page.locator('[data-plus]').first().waitFor();
@@ -44,6 +44,12 @@ try{
  await page.screenshot({path:path.join(out,remote?'online-studio.png':'local-studio.png')});
  await page.locator('.p4-bom summary').click();await page.locator('[data-export="design-json"]').click();await page.locator('[data-message] a').waitFor();const downloadPromise=page.waitForEvent('download');await page.locator('[data-message] a').click();const download=await downloadPromise;await download.saveAs(path.join(out,remote?'online-design.json':'local-design.json'));
  const exported=JSON.parse(fs.readFileSync(path.join(out,remote?'online-design.json':'local-design.json'),'utf8'));assert.ok(JSON.stringify(exported).includes('braceletState'));
+ const pngPromise=page.waitForEvent('download');await page.locator('.p4-bom [data-export-image]').click();const png=await pngPromise;await png.saveAs(path.join(out,remote?'online-bracelet.png':'local-bracelet.png'));
+ await page.locator('[data-action="bracelet"]').click();
+ await page.locator('[data-studio-canvas]').press('PageDown');await page.locator('[data-studio-canvas]').press('ArrowRight');
+ await page.getByRole('button',{name:'成品展示',exact:true}).first().click();await page.locator('.p4-studio.is-presenting').waitFor();
+ await page.screenshot({path:path.join(out,remote?'online-presentation.png':'local-presentation.png')});
+ await page.locator('[data-exit-present]').click();await page.locator('.p4-studio:not(.is-presenting)').waitFor();
  evidence.workflow='catalog, source images, mixed bead add, straight/round, wrap changes, undo/redo, save/reload, JSON download';
  evidence.imageFailures=await page.locator('img').evaluateAll(images=>images.filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src));assert.deepEqual(evidence.imageFailures,[]);
  assert.deepEqual(evidence.errors,[]);assert.deepEqual(evidence.failed_requests,[]);
