@@ -50,7 +50,7 @@ try{
  await page.getByRole('button',{name:'成品展示',exact:true}).first().click();await page.locator('.p4-studio.is-presenting').waitFor();
  await page.screenshot({path:path.join(out,remote?'online-presentation.png':'local-presentation.png')});
  await page.locator('[data-exit-present]').click();await page.locator('.p4-studio:not(.is-presenting)').waitFor();
- evidence.workflow='catalog, source images, mixed bead add, straight/round, wrap changes, undo/redo, save/reload, JSON download';
+ evidence.workflow='catalog, source images, mixed bead add, straight/round, wrap changes, undo/redo, save/reload, JSON and PNG download, collected reorder, presentation and return';
  evidence.imageFailures=await page.locator('img').evaluateAll(images=>images.filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src));assert.deepEqual(evidence.imageFailures,[]);
  assert.deepEqual(evidence.errors,[]);assert.deepEqual(evidence.failed_requests,[]);
  evidence.result='PASS';

@@ -1,0 +1,13 @@
+{
+  "url": "https://crystal-workbench-studio-2026.lulex-dy0902.chatgpt.site/",
+  "checked_at": "2026-12-13T20:42:51.852Z",
+  "errors": [],
+  "failed_requests": [],
+  "release": "crystal-cloud-20261213",
+  "count": 253,
+  "designs": 18,
+  "failures": [],
+  "workflow": "catalog, source images, mixed bead add, straight/round, wrap changes, undo/redo, save/reload, JSON and PNG download, collected reorder, presentation and return",
+  "imageFailures": [],
+  "result": "PASS"
+}

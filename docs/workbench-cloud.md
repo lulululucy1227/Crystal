@@ -1,6 +1,8 @@
 # Crystal 云端工作台
 
-入口：https://lulululucy1227.github.io/Crystal/
+正式入口：https://crystal-workbench-studio-2026.lulex-dy0902.chatgpt.site/
+
+2026-12-13 已通过未登录 Chrome 的线上验收。GitHub Pages 本次先发生平台队列失败，修复重试构建包同名冲突后仍返回 deployment_failed，因此正式托管已改用 Sites。旧 GitHub Pages 地址不是本次新版入口。
 
 浏览器直接打开即可使用，无需启动本机服务。页面包含选品库、圆盘与直线设计台、单圈与多圈、独立排珠和调序、手围预算、撤销重做、成品展示及设计/图片导出。
 
@@ -22,6 +24,6 @@
 
 构建：`npm run build:shared-workbench`。
 
-浏览器验收：`node scripts/qa-shared-release.mjs`（本地发布构建）；`node scripts/qa-shared-release.mjs https://lulululucy1227.github.io/Crystal/`（线上）。截图与结果保存在 `outputs/visual/cloud-release/`。
+浏览器验收：`node scripts/qa-shared-release.mjs`（本地发布构建）；`node scripts/qa-shared-release.mjs https://crystal-workbench-studio-2026.lulex-dy0902.chatgpt.site/`（线上）。截图与结果保存在 `outputs/visual/cloud-release/`。
 
-发布到 main 后，等待 `.github/workflows/deploy-workbench-pages.yml` 成功，再做线上验收，不能仅凭 push 成功判断已上线。
+Sites 项目：`appgprj_6b1effb2921081918d8f77231ab8b745`。发布源码位于专用 Sites 仓库，当前本机打包目录为 `work/cloud-site`；归档与发布使用 Sites 插件标准流程。单次源码推送上限为 64 MiB，大包需沿同一分支累计提交分批上传；`scripts/seed-site-source.mjs` 仅用于新站点的首次对象上传，拒绝覆盖已有 main。不能把 GitHub push 成功当作 Sites 已更新，必须保存并发布相应 Sites 版本，再验收公开网址。

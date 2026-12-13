@@ -1,0 +1,81 @@
+{
+  "protocol_version": "AGENT-HANDOFF-V1",
+  "phase": "WORKBENCH-CLOUD-RELEASE-20261213",
+  "status": "completed",
+  "branch": "codex/deploy-shared-workbench",
+  "commit_sha": "821ef88b42053158eb358d45b41fe2103cc05261",
+  "commit_sha_scope": "Crystal runtime and deployment repair checkpoint; this evidence record is committed afterward.",
+  "changed_files": [
+    "scripts/build-workbench-static.mjs",
+    "scripts/prepare-workbench-release.mjs",
+    "scripts/qa-shared-release.mjs",
+    "scripts/seed-site-source.mjs",
+    "workbench/shared-bootstrap.js",
+    "workbench/shared-release.json",
+    "workbench/assets/shared/",
+    "workbench/assets/catalog/generated/translucent-v2/",
+    "workbench/app.js",
+    "workbench/studio-view.mjs",
+    "workbench/studio.css",
+    "test/generated-bead-assets.test.mjs",
+    "test/p4-cutout-batch.test.mjs",
+    "test/p4-studio-lifecycle.test.mjs",
+    "test/p4-studio-view.test.mjs",
+    "docs/workbench-cloud.md",
+    "outputs/visual/cloud-release/"
+  ],
+  "actual_changes": [
+    "Published current local Studio and ready source cutouts to an independently hosted public website.",
+    "253 byte-preserved ready assets: 251 source_cutout and 2 source_derived; 18 existing authored design candidates.",
+    "Preserved circular/straight, multiwrap, per-bead editing, fit constraints, undo/redo, local-browser drafts, JSON/PNG exports and presentation.",
+    "Removed visible source-verification and virtual-dimension technical labels at the user's request; retained underlying provenance metadata.",
+    "Fixed duplicate GitHub Pages artifacts per run/attempt; Pages still returned deployment_failed, so reused the verified static package on Sites.",
+    "Worked around Sites 64 MiB push limit through cumulative same-branch object batches; verified final source tree unchanged."
+  ],
+  "deployment": {
+    "url": "https://crystal-workbench-studio-2026.lulex-dy0902.chatgpt.site/",
+    "audience": "public",
+    "authentication_required": false,
+    "provider": "Sites / Cloudflare",
+    "project_id": "appgprj_6b1effb2921081918d8f77231ab8b745",
+    "version_id": "appgprj_6b1effb2921081918d8f77231ab8b745~appgver_cfad2485eee48191ab5ff45ada6bf863",
+    "deployment_id": "appgdep_6b1f02cb84b081919e72279685b1feb3",
+    "status": "succeeded",
+    "source_commit": "642933dae0b8108e41fcb3990a49e30ca156822b"
+  },
+  "critical_boundaries_preserved": [
+    "canonical SQLite writes=0",
+    "original sources, local locators, local drafts and user exports excluded",
+    "user AGENTS.md changes not included in release commits",
+    "workbench/exports preserved untracked",
+    "no supplier, procurement, watcher or Bridge development"
+  ],
+  "tests_or_checks": {
+    "npm_test": {
+      "passed": 361,
+      "failed": 0,
+      "expected_windows_skip": 1
+    },
+    "validate": "PASS",
+    "diff_check": "PASS",
+    "source_asset_sha_checks": 253,
+    "local_real_browser": "PASS",
+    "online_real_browser": "PASS; unauthenticated Chrome at 1280x960; all 253 paths valid, mixed add, tray/wrap modes, undo/redo, reload saved draft, JSON and PNG downloads, collected reorder, presentation and return",
+    "browser_js_errors": 0,
+    "broken_requests": 0,
+    "broken_visible_images": 0,
+    "evidence": "outputs/visual/cloud-release/online-evidence.json"
+  },
+  "canonical_database": {
+    "before": "8FE0CA49229808D3F737D14F0A4B5698B971827BFEC11E05E4FFCAE2A3B85DC6",
+    "after": "8FE0CA49229808D3F737D14F0A4B5698B971827BFEC11E05E4FFCAE2A3B85DC6",
+    "unchanged": true
+  },
+  "risks_or_blockers": [
+    "No deployment blocker. Drafts remain browser-local: cross-device and teammate draft synchronization is not implemented.",
+    "Materials without exact ready source matches retain existing illustrative fallback assets.",
+    "Old GitHub Pages URL serves the previous version; use the Sites URL."
+  ],
+  "requires_gpt_decision": false,
+  "next_minimum_action": "Use the public Sites URL. Export important designs because browser-local drafts do not sync across devices."
+}

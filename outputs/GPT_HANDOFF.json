@@ -1,26 +1,81 @@
 {
   "protocol_version": "AGENT-HANDOFF-V1",
-  "phase": "P3T-RECONCILE-BRACELET-EDITOR-ENGINEERING-CHECKPOINT",
+  "phase": "WORKBENCH-CLOUD-RELEASE-20261213",
   "status": "completed",
-  "execution_class": "SAFE_WRITE(workspace only) + READ_ONLY canonical SQLite",
-  "branch": "main",
-  "commit_sha": "see containing checkpoint commit",
-  "summary": "The previously local P3T bracelet-editor engineering work has been audited against origin/main, reconciled without remote conflict, verified, and prepared as the formal frozen Workbench checkpoint. No new Workbench function, asset work, P3R action, or canonical SQLite write was performed in this reconcile phase.",
-  "p3t_source_commits": [
-    {"sha": "a6ef991938663c9edde9ceb5de49eb882a897094", "message": "docs: define bracelet editor open-source integration"},
-    {"sha": "9e1c83078a6509c89a2ab604fce1fc7ab67de3ba", "message": "feat: add interactive circular bracelet studio"},
-    {"sha": "b991ece28703b3981d2823b10982d5904a18956f", "message": "fix: support free bracelet bead insertion and dragging"}
+  "branch": "codex/deploy-shared-workbench",
+  "commit_sha": "821ef88b42053158eb358d45b41fe2103cc05261",
+  "commit_sha_scope": "Crystal runtime and deployment repair checkpoint; this evidence record is committed afterward.",
+  "changed_files": [
+    "scripts/build-workbench-static.mjs",
+    "scripts/prepare-workbench-release.mjs",
+    "scripts/qa-shared-release.mjs",
+    "scripts/seed-site-source.mjs",
+    "workbench/shared-bootstrap.js",
+    "workbench/shared-release.json",
+    "workbench/assets/shared/",
+    "workbench/assets/catalog/generated/translucent-v2/",
+    "workbench/app.js",
+    "workbench/studio-view.mjs",
+    "workbench/studio.css",
+    "test/generated-bead-assets.test.mjs",
+    "test/p4-cutout-batch.test.mjs",
+    "test/p4-studio-lifecycle.test.mjs",
+    "test/p4-studio-view.test.mjs",
+    "docs/workbench-cloud.md",
+    "outputs/visual/cloud-release/"
   ],
-  "bracelet_editor_checkpoint": {
-    "accepted": true,
-    "capabilities": ["circular bracelet canvas", "per-instance bead insertion", "independent movement", "occupied-slot displacement", "swap", "quantity ledger", "15-20cm wrist adjustment", "undo/redo"],
-    "development_frozen": true
+  "actual_changes": [
+    "Published current local Studio and ready source cutouts to an independently hosted public website.",
+    "253 byte-preserved ready assets: 251 source_cutout and 2 source_derived; 18 existing authored design candidates.",
+    "Preserved circular/straight, multiwrap, per-bead editing, fit constraints, undo/redo, local-browser drafts, JSON/PNG exports and presentation.",
+    "Removed visible source-verification and virtual-dimension technical labels at the user's request; retained underlying provenance metadata.",
+    "Fixed duplicate GitHub Pages artifacts per run/attempt; Pages still returned deployment_failed, so reused the verified static package on Sites.",
+    "Worked around Sites 64 MiB push limit through cumulative same-branch object batches; verified final source tree unchanged."
+  ],
+  "deployment": {
+    "url": "https://crystal-workbench-studio-2026.lulex-dy0902.chatgpt.site/",
+    "audience": "public",
+    "authentication_required": false,
+    "provider": "Sites / Cloudflare",
+    "project_id": "appgprj_6b1effb2921081918d8f77231ab8b745",
+    "version_id": "appgprj_6b1effb2921081918d8f77231ab8b745~appgver_cfad2485eee48191ab5ff45ada6bf863",
+    "deployment_id": "appgdep_6b1f02cb84b081919e72279685b1feb3",
+    "status": "succeeded",
+    "source_commit": "642933dae0b8108e41fcb3990a49e30ca156822b"
   },
-  "remote_reconcile": {"origin_main_before": "4d0ea721fe7a7a16a9225f43f0795b768d7e65fb", "conflicts": 0, "resolution": "origin/main was the common baseline; no rebase or merge conflict was required"},
-  "canonical_sqlite": {"sha256_before": "8FE0CA49229808D3F737D14F0A4B5698B971827BFEC11E05E4FFCAE2A3B85DC6", "sha256_after": "8FE0CA49229808D3F737D14F0A4B5698B971827BFEC11E05E4FFCAE2A3B85DC6", "unchanged": true, "writes": 0},
-  "tests_or_checks": {"focused_p3t": "PASS", "npm_test": "PASS (139 passed, 0 failed, 1 expected Windows symlink skip)", "npm_validate": "PASS", "git_diff_check": "PASS"},
-  "critical_boundaries_preserved": ["No canonical SQLite write", "No migration", "No P3R SHA recovery", "No asset sourcing or image replacement", "No supplier or procurement change", "workbench/exports preserved untracked"],
-  "risks_or_blockers": [],
+  "critical_boundaries_preserved": [
+    "canonical SQLite writes=0",
+    "original sources, local locators, local drafts and user exports excluded",
+    "user AGENTS.md changes not included in release commits",
+    "workbench/exports preserved untracked",
+    "no supplier, procurement, watcher or Bridge development"
+  ],
+  "tests_or_checks": {
+    "npm_test": {
+      "passed": 361,
+      "failed": 0,
+      "expected_windows_skip": 1
+    },
+    "validate": "PASS",
+    "diff_check": "PASS",
+    "source_asset_sha_checks": 253,
+    "local_real_browser": "PASS",
+    "online_real_browser": "PASS; unauthenticated Chrome at 1280x960; all 253 paths valid, mixed add, tray/wrap modes, undo/redo, reload saved draft, JSON and PNG downloads, collected reorder, presentation and return",
+    "browser_js_errors": 0,
+    "broken_requests": 0,
+    "broken_visible_images": 0,
+    "evidence": "outputs/visual/cloud-release/online-evidence.json"
+  },
+  "canonical_database": {
+    "before": "8FE0CA49229808D3F737D14F0A4B5698B971827BFEC11E05E4FFCAE2A3B85DC6",
+    "after": "8FE0CA49229808D3F737D14F0A4B5698B971827BFEC11E05E4FFCAE2A3B85DC6",
+    "unchanged": true
+  },
+  "risks_or_blockers": [
+    "No deployment blocker. Drafts remain browser-local: cross-device and teammate draft synchronization is not implemented.",
+    "Materials without exact ready source matches retain existing illustrative fallback assets.",
+    "Old GitHub Pages URL serves the previous version; use the Sites URL."
+  ],
   "requires_gpt_decision": false,
-  "next_minimum_action": "Workbench engineering is frozen. Await explicit supervisor authorization before any new UI, feature, asset, or business-deliverable phase."
+  "next_minimum_action": "Use the public Sites URL. Export important designs because browser-local drafts do not sync across devices."
 }
