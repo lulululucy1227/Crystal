@@ -1,0 +1,14 @@
+{
+  "version": "translucent-v2",
+  "source_photo": false,
+  "representation_class": "generated_from_evidence",
+  "identity_status": "illustrative_not_verified",
+  "display_notice": "AI效果图 / 非实拍",
+  "entries": [
+    {"key":"rainbow-moonstone","material_name":"Rainbow Moonstone","file":"rainbow-moonstone.png","sha256":"aac19e80367d5090d08cf07ae310b4bce0868252811b6f1d5cd15cc3ba34e429","pixelSha256":"209279abc214533edd349f143caea05b824d758de6e5f0503463144a20e6ddfa","subjectBounds":{"left":263,"top":216,"width":787,"height":832}},
+    {"key":"kunzite","material_name":"Kunzite","file":"kunzite.png","sha256":"6d906fbfc38c55c819588fe186e6d04d0b5fc094bfb43ddcaa9d4a3ee555781a","pixelSha256":"f6e2f2eae84e73a68608fd4f7d122949d80482a9c2588f46a76888bc7aac7639","subjectBounds":{"left":185,"top":170,"width":876,"height":938}},
+    {"key":"bloodstone","material_name":"Bloodstone","file":"bloodstone.png","sha256":"95075b841711331056697ae3bfce2f67d09b37b6468997a9cc38b96e00743608","pixelSha256":"2dab4ba43da1ad42ee1697fabb87176196f1722b8934881f7f7db36d2f50255c","subjectBounds":{"left":296,"top":215,"width":732,"height":779}},
+    {"key":"rainbow-obsidian","material_name":"Rainbow Obsidian","file":"rainbow-obsidian.png","sha256":"526189b68b875316c39f53b5e1d8df4e92efd164ea3e6a6918a3045d12043104","pixelSha256":"abce2439fc67954c614d9d1ec0212408ea5f5ae1dfcb1f9a0e2805e1fe13f4b6","subjectBounds":{"left":248,"top":220,"width":760,"height":818}},
+    {"key":"aquamarine-collector-focal","material_name":"Aquamarine / collector focal grade","file":"aquamarine-collector-focal.png","sha256":"930574af85911fb2fc3d061a12916854f6805982b34f04a1199ffb8527a46283","pixelSha256":"9addb0fe8418552475992c2734cafe8e07d5851dcba746f04c8cab31b8936c2d","subjectBounds":{"left":211,"top":225,"width":892,"height":798}}
+  ]
+}

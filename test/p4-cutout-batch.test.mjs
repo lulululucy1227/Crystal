@@ -88,5 +88,17 @@ test('Studio Chinese source sample search, card override and placement retain in
  host.querySelector('[data-tab="local"]').click();assert.equal(host.querySelectorAll('.p4-material').length,1);
  const search=host.querySelector('[data-studio-search]');search.value='白水晶';search.dispatchEvent(new dom.window.Event('input'));host.querySelector('[data-plus]').click();
  assert.equal(draft.braceletState.instances[1].materialId,'source-a');assert.equal(draft.braceletState.instances[1].identityStatus,'source_label_only');
- assert.match(host.textContent,/虚拟/);
+ assert.doesNotMatch(host.textContent,/标签待核验|虚拟尺寸/);
+});
+
+test('Studio uses an available, exact printed-label cutout before a generated placeholder for the same catalog material', async t => {
+ const dom=new JSDOM('<main></main>');t.after(()=>dom.window.close());const host=dom.window.document.querySelector('main');
+ const asset={asset_key:'SRC-LOCAL__P01',display_name_zh:'海蓝宝 · SRC-LOCAL P01',material_name:'海蓝宝',label_kind:'printed_material_label',identity_status:'source_label_only',status:'ready',file:'aquamarine.png',material_id:'source-aquamarine',spec_id:'virtual',representation_class:'source_cutout',form:'round_visual_bead',source_ref:{source_key:'SRC-LOCAL',position:'P01'},subject_bounds:{left:20,top:20,width:80,height:80}};
+ const oldFetch=globalThis.fetch;t.after(()=>globalThis.fetch=oldFetch);globalThis.fetch=async url=>({ok:true,json:async()=>url==='/api/local-assets'?{assets:[asset]}:url==='/api/drafts'?{drafts:[]}:{available:false}});
+ const file=new URL('../workbench/studio-view.mjs',import.meta.url),canvas=`data:text/javascript;base64,${Buffer.from('export function createBraceletCanvas(){return {render(){},dispose(){}}}').toString('base64')}`;
+ const source=fs.readFileSync(file,'utf8').replace("import('./bracelet-canvas.mjs')",`import(${JSON.stringify(canvas)})`).replace(/from '\.\/([^']+)'/g,(_,name)=>`from '${new URL(name,file).href}'`);
+ const {renderStudio}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+ const controller=renderStudio({host,materials:[{name:'Aquamarine',zhName:'海蓝宝',category:'crystal'}],resolveMaterial:()=>({sizeMm:8,imageUrl:'/assets/catalog/generated/translucent-v1/aquamarine.png',assetKey:'translucent-v1-aquamarine',provenanceClass:'generated_from_evidence'}),onDraft:()=>{}});t.after(()=>controller.dispose());await controller.ready;
+ assert.equal(host.querySelector('.p4-thumb img')?.getAttribute('src'),'/assets/local/aquamarine.png');
+ assert.equal(host.querySelector('.p4-provenance'),null);
 });

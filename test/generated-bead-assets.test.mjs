@@ -19,10 +19,10 @@ test('approved bead names resolve to exact illustration identities, never simila
     assert.equal(bead.provenanceClass, 'generated_from_evidence');
     assert.equal(resolveGeneratedBead(zh).assetKey, bead.assetKey);
   }
-  for (const unknown of ['Rainbow Moonstone', '彩虹月光石', 'Clear Quartz AAA', '', null, '../aquamarine']) {
+  for (const unknown of ['Clear Quartz AAA', '', null, '../aquamarine']) {
     assert.equal(resolveGeneratedBead(unknown), undefined);
   }
-  assert.equal(generatedBeadMaterials.length, 7);
+  assert.equal(generatedBeadMaterials.length, 12);
 });
 
 test('one placed bead cannot mutate the shared image lookup of later beads', () => {
@@ -36,12 +36,31 @@ test('one placed bead cannot mutate the shared image lookup of later beads', () 
   assert.equal(next.sizeStatus, 'planning_size_not_verified');
 });
 
+test('V2 fallbacks cover only catalog materials without an exact local source-label match and stay visibly non-photographic', () => {
+  const expected = [
+    ['Rainbow Moonstone', '彩虹月光石', 'rainbow-moonstone'],
+    ['Kunzite', '锂辉石', 'kunzite'],
+    ['Bloodstone', '血石', 'bloodstone'],
+    ['Rainbow Obsidian', '彩虹黑曜石', 'rainbow-obsidian'],
+    ['Aquamarine / collector focal grade', '海蓝宝 / 收藏级主石', 'aquamarine-collector-focal'],
+  ];
+  for (const [en, zh, key] of expected) {
+    const bead = resolveGeneratedBead(en);
+    assert.equal(bead.displayNameZh, zh);
+    assert.equal(bead.imageUrl, `/assets/catalog/generated/translucent-v2/${key}.png`);
+    assert.equal(bead.provenanceClass, 'generated_from_evidence');
+    assert.equal(bead.identityStatus, 'illustrative_not_verified');
+  }
+  assert.equal(resolveGeneratedBead('烟晶'), undefined);
+  assert.equal(resolveGeneratedBead('月光石').assetKey, 'translucent-v1-moonstone');
+});
+
 test('every shipping illustration is a provenance-embedded real-alpha PNG matching its runtime bounds', async () => {
   const base = new URL('../workbench/assets/catalog/generated/translucent-v1/', import.meta.url);
   const manifest = JSON.parse(await fs.readFile(new URL('manifest.json', base), 'utf8'));
   assert.equal(manifest.entries.length, 7);
   assert.equal(manifest.source_photo, false);
-  for (const item of generatedBeadMaterials) {
+  for (const item of generatedBeadMaterials.filter(item => item.version === 'v1')) {
     const descriptor = resolveGeneratedBead(item.name);
     const recorded = manifest.entries.find(e => e.file === `${item.key}.png`);
     assert.ok(recorded);
@@ -60,5 +79,21 @@ test('every shipping illustration is a provenance-embedded real-alpha PNG matchi
       if (alpha) { minX=Math.min(minX,x); minY=Math.min(minY,y); maxX=Math.max(maxX,x); maxY=Math.max(maxY,y); }
     }
     assert.deepEqual({left:minX,top:minY,width:maxX-minX+1,height:maxY-minY+1}, descriptor.subjectBounds);
+  }
+});
+
+test('V2 fallback files have immutable manifest hashes and transparent outer margins', async () => {
+  const base = new URL('../workbench/assets/catalog/generated/translucent-v2/', import.meta.url);
+  const manifest = JSON.parse(await fs.readFile(new URL('manifest.json', base), 'utf8'));
+  assert.equal(manifest.source_photo, false);
+  assert.equal(manifest.representation_class, 'generated_from_evidence');
+  assert.equal(manifest.entries.length, 5);
+  for (const entry of manifest.entries) {
+    const bytes = await fs.readFile(new URL(entry.file, base));
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), entry.sha256);
+    const {data, info} = await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+    assert.equal(info.channels, 4);
+    assert.equal(crypto.createHash('sha256').update(data).digest('hex'), entry.pixelSha256);
+    for (const [x,y] of [[0,0],[info.width-1,0],[0,info.height-1],[info.width-1,info.height-1]]) assert.equal(data[(y*info.width+x)*4+3], 0);
   }
 });

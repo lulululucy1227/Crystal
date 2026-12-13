@@ -52,9 +52,9 @@
     const method = (options.method || 'GET').toUpperCase();
     if (!pathname.startsWith('/api/')) return nativeFetch(input, options);
     if (pathname === '/api/data' && method === 'GET') return json((await snapshot()).data);
-    if (pathname === '/api/local-assets') return json({ assets: [] });
-    if (pathname === '/api/nature-launch') return json({ available: false, reason: 'PUBLISHED_SHARED_SNAPSHOT' });
-    if (pathname === '/api/selection') return json({ available: false, reason: 'PUBLISHED_SHARED_SNAPSHOT' });
+    if (pathname === '/api/local-assets') return json({ assets: ((await snapshot()).assets || []).map(asset=>({...asset,imageUrl:`./assets/shared/${encodeURIComponent(asset.file)}`})) });
+    if (pathname === '/api/nature-launch') return json((await snapshot()).launch || { available: false, reason: 'PUBLISHED_SHARED_SNAPSHOT' });
+    if (pathname === '/api/selection') return json((await snapshot()).selection || { available: false, reason: 'PUBLISHED_SHARED_SNAPSHOT' });
     if (pathname === '/api/drafts' && method === 'GET') return json({ drafts: Object.keys(savedDrafts()).sort((a, b) => a.localeCompare(b, 'zh-CN')) });
 
     const draftMatch = pathname.match(/^\/api\/drafts\/([^/]+)(?:\/export)?$/);

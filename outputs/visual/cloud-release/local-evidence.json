@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:60235/Crystal/",
+  "checked_at": "2026-12-13T20:14:58.057Z",
+  "errors": [],
+  "failed_requests": [],
+  "release": "crystal-cloud-20261213",
+  "count": 253,
+  "designs": 18,
+  "failures": [],
+  "workflow": "catalog, source images, mixed bead add, straight/round, wrap changes, undo/redo, save/reload, JSON download",
+  "imageFailures": [],
+  "result": "PASS"
+}

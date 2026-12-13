@@ -202,7 +202,7 @@ test('Studio cards and canvas resolver use class priority with truthful source l
       const resolved = host.querySelector('[data-studio-canvas]').assetResolution;
       assert.equal(resolved.imageUrl, url, 'canvas receives the same selected image as its card');
       assert.equal(resolved.provenanceClass, want);
-      if (want.startsWith('source_')) assert.match(host.querySelector('[data-studio-material-grid]').textContent, /本地源图/);
+      assert.doesNotMatch(host.querySelector('[data-studio-material-grid]').textContent, /标签待核验|虚拟尺寸/);
       assert.deepEqual(assets, before);
     } finally { controller.dispose(); }
   }
